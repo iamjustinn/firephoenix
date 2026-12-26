@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Thông tin lãnh đạo và thành viên Fire Phoenix">
+  <title>Fire Phoenix | Thành viên</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Con người Fire Phoenix</p>
+        <h1>Thành viên</h1>
+        <p>Tổng hợp thông tin của lãnh đạo và các thành viên trong cộng đồng. Bạn có thể bổ sung dữ liệu vào file data.js.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="member-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="data.js"></script>
+  <script>
+    initializeShell("thanhvien");
+    startSheetSync(() => renderMembers("member-list"));
+  </script>
+</body>
+</html>

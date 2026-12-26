@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trang thông tin chính thức của cộng đồng doanh nghiệp Fire Phoenix">
+  <title>Fire Phoenix | Trang chủ</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content reveal">
+        <p class="eyebrow">Fire Phoenix</p>
+        <h1>Tỏa sáng.<br><span>Cùng phát triển.</span></h1>
+        <p class="hero-lead">Một cộng đồng doanh nghiệp mạng năng động, nơi con người được kết nối, phát triển kỹ năng và cùng tạo ra giá trị bền vững.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="lichsu.html">Khám phá hành trình</a>
+          <a class="button button-ghost" href="lienhe.html">Liên hệ hợp tác</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container stats-grid" aria-label="Thông tin nổi bật">
+      <article class="stat-card">
+        <strong>04/2025</strong>
+        <span>Thời điểm thành lập</span>
+      </article>
+      <article class="stat-card">
+        <strong data-member-count>45</strong>
+        <span>Thành viên đến tháng 12/2026</span>
+      </article>
+      <article class="stat-card">
+        <strong>2</strong>
+        <span>Đồng sáng lập & lãnh đạo</span>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Định hướng phát triển</p>
+          <h2>Chúng tôi cùng nhau xây dựng một cộng đồng có giá trị</h2>
+          <p>Fire Phoenix kết nối con người với cơ hội, kiến thức và tinh thần trách nhiệm để phát triển bền vững.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-icon">M</div>
+            <h3>Sứ mệnh</h3>
+            <p>Chúng tôi xây dựng một cộng đồng kinh doanh bền vững, nơi mỗi thành viên được hỗ trợ để phát triển năng lực, tạo giá trị và lan tỏa cuộc sống tốt đẹp hơn.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">T</div>
+            <h3>Tầm nhìn</h3>
+            <p>Trở thành một cộng đồng doanh nghiệp mạng năng động, nhân văn và đáng tin cậy, góp phần tạo nên những thay đổi tích cực cho cộng đồng.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">V</div>
+            <h3>Giá trị cốt lõi</h3>
+            <p>Chuyên nghiệp - Kết nối - Trung thực - Hỗ trợ - Cùng phát triển.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Ban lãnh đạo</p>
+          <h2>Những người dẫn dắt Fire Phoenix</h2>
+          <p>Hai đồng sáng lập cùng xây dựng nền tảng và định hướng phát triển của cộng đồng.</p>
+        </div>
+        <div id="leader-list" class="leader-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="data.js"></script>
+  <script>
+    initializeShell("trangchu");
+    startSheetSync(() => {
+      renderLeaders("leader-list");
+      updateMemberCount();
+    });
+  </script>
+</body>
+</html>
