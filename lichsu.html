@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lịch sử hình thành và các cột mốc phát triển của Fire Phoenix">
+  <title>Fire Phoenix | Lịch sử</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Hành trình của chúng tôi</p>
+        <h1>Lịch sử hình thành</h1>
+        <p>Từ một ý tưởng khởi đầu đến một cộng đồng hơn 60 thành viên — mỗi cột mốc là một bước phát triển của Fire Phoenix.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Dòng thời gian</p>
+          <h2>Những cột mốc quan trọng</h2>
+          <p>Kéo xuống để theo dõi hành trình phát triển của doanh nghiệp.</p>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Khoảnh khắc</p>
+          <h2>Hình ảnh hành trình</h2>
+          <p>Những hình ảnh mới nhất được đưa vào trang lịch sử của Fire Phoenix.</p>
+        </div>
+        <div id="history-gallery" class="history-gallery"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="data.js"></script>
+  <script>
+    initializeShell("lichsu");
+    renderTimeline("timeline");
+    renderHistoryGallery("history-gallery");
+  </script>
+</body>
+</html>
