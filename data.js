@@ -60,7 +60,7 @@ const FIRE_PHOENIX_DATA = {
     mission:
       "Xây dựng một cộng đồng kinh doanh bền vững, nơi mỗi thành viên được hỗ trợ để phát triển năng lực, tạo giá trị và lan tỏa cuộc sống tốt đẹp hơn.",
     vision:
-      "Trở thành một cộng đồng doanh nghiệp mạng năng động, nhân văn và đáng tin cậy, góp phần tạo nên những thay đổi tích cực cho cộng đồng.",
+      "Xây dựng đội nhóm kinh doanh hiệu quả",
     founded: "Tháng 4/2025",
     memberCount: String(SHEET_MEMBERS.length),
   },
@@ -78,19 +78,19 @@ const FIRE_PHOENIX_DATA = {
 
   timeline: [
     {
-      date: "Tháng 4/2025",
+      date: "4/2025",
       title: "Fire Phoenix chính thức được thành lập",
       description:
         "Doanh nghiệp được khởi tạo bởi hai lãnh đạo Trình Nguyễn Tuấn Thành và Nguyễn Hoàng Hiệp, với định hướng xây dựng một cộng đồng kinh doanh mạng chuyên nghiệp và bền vững.",
     },
     {
-      date: "2025",
-      title: "Hình thành đội ngũ và văn hóa cộng đồng",
+      date: "8/2026",
+      title: "Thay đổi lớn",
       description:
-        "Xây dựng nền tảng hợp tác, đào tạo và chia sẻ kinh nghiệm cho các thành viên trong hệ thống.",
+        "Từ tầm nhìn chiến lược của các Lãnh Đạo, Fire Phoenix đã có những sự chuyển đổi nhằm phát triển lớn mạnh hơn nữa",
     },
     {
-      date: "Tháng 12/2026",
+      date: "12/2026",
       title: "Cộng đồng có hơn 60 thành viên",
       description:
         "Đến tháng 12/2026, Fire Phoenix đã phát triển với hơn 60 thành viên và tiếp tục mở rộng mạng lưới.",
@@ -104,7 +104,7 @@ const FIRE_PHOENIX_DATA = {
         {
           src: "picture/IMG_20261228_103739 (1).jpg",
           alt: "Các thành viên Fire Phoenix trong buổi gặp mặt",
-          caption: "Khoảnh khắc gắn kết",
+          caption: "Year End Party",
         },
         {
           src: "picture/IMG_20261228_104011.jpg",
@@ -157,27 +157,6 @@ const FIRE_PHOENIX_DATA = {
         "picture/lichsu/1782962746945_7714240653536249770_g8861747819954545503_8ca9ebb9a4c54ce11d6b8b339f134105.jpg",
       alt: "Hình ảnh sự kiện Fire Phoenix",
       caption: "Hành trình cùng nhau phát triển",
-    },
-  ],
-
-  videos: [
-    {
-      title: "Highlight Giao Hữu Winwin x FP",
-      description: "Video highlight giao hữu Winwin x Fire Phoenix.",
-      file: "https://media.githubusercontent.com/media/iamjustinn/firephoenix/aa3d95ffde3ae2c778313b4c27b375029d11d276/picture/Highlight Giao hữu Winwin.mp4",
-      poster: "picture/logo doanh nghiep.jpg",
-    },
-    {
-      title: "Tứ Hùng 4K",
-      description: "Video Tứ Hùng 4K.",
-      file: "https://media.githubusercontent.com/media/iamjustinn/firephoenix/aa3d95ffde3ae2c778313b4c27b375029d11d276/picture/tứ hùng 4k.mp4",
-      poster: "picture/logo doanh nghiep.jpg",
-    },
-    {
-      title: "Video Resort Final",
-      description: "Video hoạt động tại khu nghỉ dưỡng.",
-      file: "https://media.githubusercontent.com/media/iamjustinn/firephoenix/aa3d95ffde3ae2c778313b4c27b375029d11d276/picture/video resort final(1).mp4",
-      poster: "picture/logo doanh nghiep.jpg",
     },
   ],
 
@@ -471,12 +450,13 @@ function renderLeaders(targetId) {
   target.innerHTML = FIRE_PHOENIX_DATA.leaders
     .map(
       (leader, index) => `
-        <article class="leader-card reveal">
-          ${portraitMarkup(leader, "leader-avatar")}
-          <div>
+        <article class="leader-card home-leader-card reveal">
+          <div class="home-leader-portrait">${portraitMarkup(leader, "leader-avatar")}</div>
+          <div class="home-leader-copy">
             <h3>${leader.name}</h3>
             <span class="role">${leader.role}</span>
-            <p>${valueOrEmpty(leader.slogan)}</p>
+            ${leader.title ? `<p class="home-leader-title">${leader.title}</p>` : ""}
+            ${leader.slogan ? `<p class="home-leader-slogan">“${leader.slogan}”</p>` : ""}
             <a class="detail-link" href="chitiet.html?type=leader&id=${index}">Xem thông tin chi tiết</a>
           </div>
         </article>
@@ -526,6 +506,7 @@ function renderTimeline(targetId) {
 function renderMembers(targetId) {
   const target = document.getElementById(targetId);
   if (!target) return;
+  const previousQuery = target.querySelector("#member-search")?.value || "";
   const leaderCards = FIRE_PHOENIX_DATA.leaders
     .map(
       (member, index) => `
@@ -545,7 +526,7 @@ function renderMembers(targetId) {
 
   const memberCards = FIRE_PHOENIX_DATA.members.map((member, index) => {
     return `
-      <article class="member-card reveal">
+      <article class="member-card member-directory-card reveal">
         <div class="portrait-frame">${portraitMarkup(member, "member-avatar")}</div>
         <div class="member-card-body">
           <span class="role">${member.role}</span>
@@ -565,8 +546,48 @@ function renderMembers(targetId) {
       <h2>Thông tin thành viên</h2>
       <p>Khám phá chân dung và thông tin của các thành viên Fire Phoenix.</p>
     </div>
+    <div class="member-search">
+      <label for="member-search">Tìm theo tên hoặc mã ADA</label>
+      <input id="member-search" type="search" placeholder="Nhập tên thành viên hoặc mã ADA..." autocomplete="off">
+      <p class="member-search-status" role="status" aria-live="polite"></p>
+    </div>
     <div class="member-grid">${memberCards}</div>
   `;
+
+  const searchInput = target.querySelector("#member-search");
+  const status = target.querySelector(".member-search-status");
+  const cards = [...target.querySelectorAll(".member-directory-card")];
+  const searchableMembers = FIRE_PHOENIX_DATA.members;
+
+  function normalizeSearchValue(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[đĐ]/g, "d")
+      .toLocaleLowerCase("vi")
+      .trim();
+  }
+
+  function filterMembers() {
+    const query = normalizeSearchValue(searchInput.value);
+    let visibleCount = 0;
+    cards.forEach((card, index) => {
+      const member = searchableMembers[index];
+      const searchableText = normalizeSearchValue(
+        `${member.name} ${member.ada}`
+      );
+      const matches = !query || searchableText.includes(query);
+      card.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+    status.textContent = query
+      ? `${visibleCount} / ${cards.length} thành viên phù hợp`
+      : `${cards.length} thành viên`;
+  }
+
+  searchInput.value = previousQuery;
+  searchInput.addEventListener("input", filterMembers);
+  filterMembers();
 }
 
 function memberMetaMarkup(member) {
@@ -609,44 +630,6 @@ function renderDocuments(targetId) {
           <h3>${document.title}</h3>
           <p>${document.description}</p>
           <a href="${encodeURI(document.file)}" download>Tải tài liệu ↓</a>
-        </article>
-      `
-    )
-    .join("");
-}
-
-function renderVideos(targetId) {
-  const target = document.getElementById(targetId);
-  if (!target) return;
-  if (FIRE_PHOENIX_DATA.videos.length === 0) {
-    target.innerHTML = `
-      <article class="video-card reveal">
-        <div class="video-frame"><span>▶</span></div>
-        <h3>Video sẽ được cập nhật</h3>
-        <p>Khung video được chuẩn bị sẵn. Khi có liên kết YouTube, bạn chỉ cần thêm URL vào dữ liệu để người dùng bấm xem.</p>
-      </article>
-    `;
-    return;
-  }
-  target.innerHTML = FIRE_PHOENIX_DATA.videos
-    .map(
-      (video) => `
-        <article class="video-card reveal">
-          ${
-            video.file
-              ? `<video class="local-video" controls preload="metadata" poster="${encodeURI(video.poster || "picture/logo doanh nghiep.jpg")}">
-                   <source src="${encodeURI(video.file)}" type="video/mp4">
-                   Trình duyệt của bạn không hỗ trợ phát video.
-                 </video>`
-              : `<div class="video-frame"><span>▶</span></div>`
-          }
-          <h3>${video.title}</h3>
-          <p>${valueOrEmpty(video.description)}</p>
-          ${
-            video.url
-              ? `<a href="${video.url}" target="_blank" rel="noopener">Xem trên YouTube ↗</a>`
-              : `<a href="${encodeURI(video.file)}" target="_blank" rel="noopener">Mở video ↗</a>`
-          }
         </article>
       `
     )
