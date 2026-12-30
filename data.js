@@ -13,7 +13,7 @@ const SHEET_MEMBERS = [
   { name: "Lê Minh Thắng", birthday: "", gender: "Nam", ada: "", sponsor: "Châu Trần Quốc Khang", title: "ABO", slogan: "", portrait: "" },
   { name: "Nguyễn Ngọc Hảo", birthday: "", gender: "Nam", ada: "", sponsor: "Châu Trần Quốc Khang", title: "ABO", slogan: "", portrait: "" },
   { name: "Nguyễn Đình Tiến Đạt", birthday: "", gender: "Nam", ada: "", sponsor: "Châu Trần Quốc Khang", title: "ABO", slogan: "", portrait: "" },
-  { name: "Nguyễn Thị Nhật Linh", birthday: "", gender: "Nữ", ada: "", sponsor: "Châu Trần Quốc Khang", title: "ABO", slogan: "", portrait: "" },
+  { name: "Tiền Thị Nhựt Linh", birthday: "", gender: "Nữ", ada: "", sponsor: "Châu Trần Quốc Khang", title: "ABO", slogan: "", portrait: "" },
   { name: "Vũ Châu Giang", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Lưu Hoàng Bảo", title: "Bronze", slogan: "", portrait: "" },
   { name: "Mai Anh Khoa", birthday: "", gender: "Nam", ada: "", sponsor: "Vũ Châu Giang", title: "Leader 12%", slogan: "", portrait: "" },
   { name: "Lý Kim Bảo", birthday: "", gender: "Nam", ada: "", sponsor: "Vũ Châu Giang", title: "Leader 6%", slogan: "", portrait: "" },
@@ -21,12 +21,12 @@ const SHEET_MEMBERS = [
   { name: "Bùi Hoàng Gia Phúc", birthday: "", gender: "Nam", ada: "", sponsor: "Vũ Võ Châu Nương", title: "ABO", slogan: "", portrait: "" },
   { name: "Mai Anh Tuấn", birthday: "", gender: "Nam", ada: "", sponsor: "Mai Anh Khoa", title: "Leader 12%", slogan: "", portrait: "" },
   { name: "Nguyễn Văn Long", birthday: "", gender: "Nam", ada: "", sponsor: "Mai Anh Tuấn", title: "Leader 9%", slogan: "", portrait: "" },
-  { name: "Nguyễn Gia Khánh", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Văn Long", title: "ABO", slogan: "", portrait: "" },
-  { name: "Nguyễn Trung Tín", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Gia Khánh", title: "ABO", slogan: "", portrait: "" },
+  { name: "Phạm Gia Khánh", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Văn Long", title: "ABO", slogan: "", portrait: "" },
+  { name: "Nguyễn Trung Tín", birthday: "", gender: "Nam", ada: "", sponsor: "Phạm Gia Khánh", title: "ABO", slogan: "", portrait: "" },
   { name: "Nguyễn Thành Nam", birthday: "", gender: "Nam", ada: "", sponsor: "Mai Anh Tuấn", title: "Leader 6%", slogan: "", portrait: "" },
-  { name: "Nguyễn Khắc Tiến", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Thành Nam", title: "ABO", slogan: "", portrait: "" },
+  { name: "Nguyễn Khắc Tiến", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Thành Nam", title: "Leader 6%", slogan: "", portrait: "" },
   { name: "Trà Thị Mỹ Duyên", birthday: "", gender: "Nữ", ada: "", sponsor: "Trình Nguyễn Tuấn Thành", title: "Leader 12%", slogan: "", portrait: "" },
-  { name: "Nguyễn Thị Mỹ Thơ", birthday: "", gender: "Nữ", ada: "", sponsor: "Trà Thị Mỹ Duyên", title: "Leader 6%", slogan: "", portrait: "" },
+  { name: "Nguyễn Thị Anh Thơ", birthday: "", gender: "Nữ", ada: "", sponsor: "Trà Thị Mỹ Duyên", title: "Leader 6%", slogan: "", portrait: "" },
   { name: "Phạm Đan Huy", birthday: "", gender: "Nam", ada: "", sponsor: "Trà Thị Mỹ Duyên", title: "Leader %", slogan: "", portrait: "" },
   { name: "Mạc Anh Hào", birthday: "", gender: "Nam", ada: "", sponsor: "Trình Nguyễn Tuấn Thành", title: "Leader 9%", slogan: "", portrait: "" },
   { name: "Đinh Khánh Toàn", birthday: "", gender: "Nam", ada: "", sponsor: "Mạc Anh Hào", title: "Leader 9%", slogan: "", portrait: "" },
@@ -37,13 +37,15 @@ const SHEET_MEMBERS = [
   { name: "Huỳnh Hữu Hoài", birthday: "", gender: "Nam", ada: "", sponsor: "Mạc Anh Hào", title: "ABO", slogan: "", portrait: "" },
   { name: "Nguyễn Văn Quốc", birthday: "", gender: "Nam", ada: "", sponsor: "Trình Nguyễn Tuấn Thành", title: "Bronze", slogan: "", portrait: "" },
   { name: "Nguyễn Minh Hiếu", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Văn Quốc", title: "Leader 9%", slogan: "", portrait: "" },
-  { name: "Nguyễn Tấn Đạt", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Minh Hiếu", title: "Leader 6%", slogan: "", portrait: "" },
+  { name: "Hà Tấn Đạt", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Minh Hiếu", title: "Leader 6%", slogan: "", portrait: "" },
   { name: "Nguyễn Thanh Quang Nhật", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Văn Quốc", title: "Leader 12%", slogan: "", portrait: "" },
   { name: "Phạm Lý Thành Văn", birthday: "", gender: "Nữ", ada: "", sponsor: "Nguyễn Thanh Quang Nhật", title: "Leader 12%", slogan: "", portrait: "" },
   { name: "Nguyễn Hoàng Huy", birthday: "", gender: "Nam", ada: "", sponsor: "Phạm Lý Thành Văn", title: "Leader 6%", slogan: "", portrait: "" },
   { name: "Nguyễn Duy Khang", birthday: "", gender: "Nam", ada: "", sponsor: "Phạm Lý Thành Văn", title: "Leader 6%", slogan: "", portrait: "" },
-  { name: "Nguyễn Gia Bảo", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Duy Khang", title: "Leader 6%", slogan: "", portrait: "" },
+  { name: "Phan Hoàng Gia Bảo", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Duy Khang", title: "Leader 6%", slogan: "", portrait: "" },
   { name: "Thành Thanh Phong", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Hoàng Triết", title: "Leader 6%", slogan: "", portrait: "" },
+  { name: "Nguyễn Anh Quân", birthday: "", gender: "Nam", ada: "", sponsor: "Nguyễn Phú Nhuận", title: "Leader 6%", slogan: "", portrait: "" },
+  { name: "Lê Phúc Tiến", birthday: "", gender: "Nam", ada: "", sponsor: "Thành Thanh Phong", title: "ABO", slogan: "", portrait: "" },
 ];
 
 const GOOGLE_SHEET_ID = "1TUcZ_NhzNWUM-p31BsulAOP0rm770tieNWwCPWhfACs";
@@ -68,19 +70,10 @@ const FIRE_PHOENIX_DATA = {
     role: "Đồng sáng lập & Lãnh đạo",
   })),
 
-  members: Array.from({ length: 60 }, (_, index) => ({
-    name: "",
-    birthday: "",
-    ada: "",
-    sponsor: "",
-    title: "",
-    slogan: "",
-    role: "Thành viên Fire Phoenix",
-    portrait: "",
-    number: index + 1,
-  })).map((member, index) => ({
+  members: SHEET_MEMBERS.slice(2).map((member, index) => ({
     ...member,
-    ...(SHEET_MEMBERS[index + 2] || {}),
+    role: "Thành viên Fire Phoenix",
+    number: index + 1,
   })),
 
   timeline: [
@@ -208,20 +201,10 @@ function applySheetMembers(rows) {
     role: "Đồng sáng lập & Lãnh đạo",
   }));
 
-  FIRE_PHOENIX_DATA.members = Array.from({ length: 60 }, (_, index) => ({
-    name: "",
-    birthday: "",
-    gender: "",
-    ada: "",
-    sponsor: "",
-    title: "",
-    slogan: "",
-    role: "Thành viên Fire Phoenix",
-    portrait: "",
-    number: index + 1,
-  })).map((member, index) => ({
+  FIRE_PHOENIX_DATA.members = normalized.slice(2).map((member, index) => ({
     ...member,
-    ...(normalized[index + 2] || {}),
+    role: "Thành viên Fire Phoenix",
+    number: index + 1,
   }));
 
   FIRE_PHOENIX_DATA.organization.memberCount = String(normalized.length);
@@ -324,7 +307,11 @@ function renderDetail(targetId) {
     backLabel = "Về trang chủ";
   } else if (type === "member") {
     const memberNumber = Number(id);
-    if (memberNumber >= 1 && memberNumber <= 60) {
+    if (
+      Number.isInteger(memberNumber) &&
+      memberNumber >= 1 &&
+      memberNumber <= FIRE_PHOENIX_DATA.members.length
+    ) {
       const member = FIRE_PHOENIX_DATA.members[memberNumber - 1];
       person = {
         ...member,
