@@ -96,9 +96,32 @@ const FIRE_PHOENIX_DATA = {
         "Đến tháng 12/2026, Fire Phoenix đã phát triển với hơn 60 thành viên và tiếp tục mở rộng mạng lưới.",
     },
     {
-      date: "",
-      title: "Cột mốc tiếp theo",
-      description: "",
+      date: "27/12/2026",
+      title: "Team Building Thủy Châu",
+      description:
+        "Các thành viên Fire Phoenix cùng tham gia hoạt động Team Building tại Thủy Châu.",
+      images: [
+        {
+          src: "picture/IMG_20261228_103739 (1).jpg",
+          alt: "Các thành viên Fire Phoenix trong buổi gặp mặt",
+          caption: "Khoảnh khắc gắn kết",
+        },
+        {
+          src: "picture/IMG_20261228_104011.jpg",
+          alt: "Tập thể Fire Phoenix tại Thủy Châu",
+          caption: "Cùng nhau khám phá Thủy Châu",
+        },
+        {
+          src: "picture/IMG_20261228_104022.jpg",
+          alt: "Các thành viên Fire Phoenix chụp ảnh trên cầu",
+          caption: "Lưu giữ kỷ niệm bên nhau",
+        },
+        {
+          src: "picture/IMG_20261228_104043.jpg",
+          alt: "Hoạt động ngoài trời của Fire Phoenix",
+          caption: "Một ngày tràn đầy năng lượng",
+        },
+      ],
     },
   ],
 
@@ -141,7 +164,19 @@ const FIRE_PHOENIX_DATA = {
     {
       title: "Highlight Giao Hữu Winwin x FP",
       description: "Video highlight giao hữu Winwin x Fire Phoenix.",
-      file: "picture/Highlight Giao hữu Winwin.mp4",
+      file: "https://media.githubusercontent.com/media/iamjustinn/firephoenix/master/picture/Highlight Giao hữu Winwin.mp4",
+      poster: "picture/logo doanh nghiep.jpg",
+    },
+    {
+      title: "Tứ Hùng 4K",
+      description: "Video Tứ Hùng 4K.",
+      file: "https://media.githubusercontent.com/media/iamjustinn/firephoenix/master/picture/tứ hùng 4k.mp4",
+      poster: "picture/logo doanh nghiep.jpg",
+    },
+    {
+      title: "Video Resort Final",
+      description: "Video hoạt động tại khu nghỉ dưỡng.",
+      file: "https://media.githubusercontent.com/media/iamjustinn/firephoenix/master/picture/video resort final(1).mp4",
       poster: "picture/logo doanh nghiep.jpg",
     },
   ],
@@ -357,16 +392,7 @@ function renderDetail(targetId) {
         <a class="back-link" href="${backHref}">← ${backLabel}</a>
       </article>
     </div>
-    <section class="detail-org-section">
-      <div class="section-heading">
-        <p class="eyebrow">Sơ đồ hệ thống</p>
-        <h2>Cây hệ thống của ${person.name}</h2>
-        <p>${person.name} là gốc của sơ đồ. Các thành viên có bảo trợ là người này sẽ tự động phân nhánh bên dưới.</p>
-      </div>
-      <div id="detail-org"></div>
-    </section>
   `;
-  renderOrganization("detail-org", person.name);
 }
 
 function valueOrEmpty(value) {
@@ -471,6 +497,25 @@ function renderTimeline(targetId) {
           <div class="timeline-card">
             <h3>${valueOrEmpty(item.title)}</h3>
             <p>${valueOrEmpty(item.description)}</p>
+            ${
+              item.images && item.images.length
+                ? `<details class="timeline-moment">
+                    <summary>Xem ${item.images.length} hình ảnh</summary>
+                    <div class="timeline-photo-grid">
+                      ${item.images
+                        .map(
+                          (image) => `
+                            <figure class="timeline-photo">
+                              <img src="${encodeURI(image.src)}" alt="${image.alt}" loading="lazy">
+                              <figcaption>${image.caption}</figcaption>
+                            </figure>
+                          `
+                        )
+                        .join("")}
+                    </div>
+                  </details>`
+                : ""
+            }
           </div>
         </article>
       `
@@ -489,13 +534,8 @@ function renderMembers(targetId) {
           <div class="member-card-body">
             <span class="role">${member.role}</span>
             <h3>${member.name}</h3>
-            <p>${valueOrEmpty(member.slogan)}</p>
-            <div class="member-meta">
-              <span><b>Ngày sinh</b>${valueOrEmpty(member.birthday)}</span>
-              <span><b>Mã ADA</b>${valueOrEmpty(member.ada)}</span>
-              <span><b>Bảo trợ</b>${valueOrEmpty(member.sponsor)}</span>
-              <span><b>Danh hiệu</b>${valueOrEmpty(member.title)}</span>
-            </div>
+            ${member.slogan ? `<p>${member.slogan}</p>` : ""}
+            ${memberMetaMarkup(member)}
             <a class="detail-link" href="chitiet.html?type=leader&id=${index}">Xem thông tin chi tiết</a>
           </div>
         </article>
@@ -504,21 +544,14 @@ function renderMembers(targetId) {
     .join("");
 
   const memberCards = FIRE_PHOENIX_DATA.members.map((member, index) => {
-    const number = String(index + 1).padStart(2, "0");
-    const name = member.name || `Thành viên ${number}`;
     return `
       <article class="member-card reveal">
         <div class="portrait-frame">${portraitMarkup(member, "member-avatar")}</div>
         <div class="member-card-body">
-          <span class="member-number">Thành viên ${number}</span>
-          <h3>${member.name ? name : `<span class="empty-value">${name}</span>`}</h3>
-          <p>${valueOrEmpty(member.slogan)}</p>
-          <div class="member-meta">
-            <span><b>Ngày sinh</b>${valueOrEmpty(member.birthday)}</span>
-            <span><b>Mã ADA</b>${valueOrEmpty(member.ada)}</span>
-            <span><b>Bảo trợ</b>${valueOrEmpty(member.sponsor)}</span>
-            <span><b>Danh hiệu</b>${valueOrEmpty(member.title)}</span>
-          </div>
+          <span class="role">${member.role}</span>
+          <h3>${member.name}</h3>
+          ${member.slogan ? `<p>${member.slogan}</p>` : ""}
+          ${memberMetaMarkup(member)}
           <a class="detail-link" href="chitiet.html?type=member&id=${index + 1}">Xem thông tin chi tiết</a>
         </div>
       </article>
@@ -527,133 +560,27 @@ function renderMembers(targetId) {
 
   target.innerHTML = `
     <div class="member-grid">${leaderCards}</div>
-    <div class="section-heading" style="margin-top: 54px">
+    <div class="section-heading member-section-heading">
       <p class="eyebrow">Danh sách cộng đồng</p>
       <h2>Thông tin thành viên</h2>
-      <p>Các ô trống được giữ lại để bạn điền tên, ngày sinh, mã ADA, bảo trợ, danh hiệu và slogan của từng thành viên.</p>
+      <p>Khám phá chân dung và thông tin của các thành viên Fire Phoenix.</p>
     </div>
     <div class="member-grid">${memberCards}</div>
   `;
 }
 
-function renderOrganization(targetId, rootName) {
-  const target = document.getElementById(targetId);
-  if (!target) return;
+function memberMetaMarkup(member) {
+  const fields = [
+    ["Ngày sinh", member.birthday],
+    ["Mã ADA", member.ada],
+    ["Bảo trợ", member.sponsor],
+    ["Danh hiệu", member.title],
+  ].filter(([, value]) => value);
 
-  const people = [...FIRE_PHOENIX_DATA.leaders, ...FIRE_PHOENIX_DATA.members].filter(
-    (person) => person.name
-  );
-  const knownNames = new Set(people.map((person) => person.name));
-  const roots = rootName
-    ? people.filter((person) => person.name === rootName)
-    : people.filter(
-        (person) => !person.sponsor || !knownNames.has(person.sponsor)
-      );
-
-  function renderNode(person, level, seen) {
-    if (seen.has(person.name)) {
-      return "";
-    }
-    const nextSeen = new Set(seen);
-    nextSeen.add(person.name);
-    const children = people.filter(
-      (candidate) => candidate.sponsor === person.name
-    );
-    const leaderIndex = FIRE_PHOENIX_DATA.leaders.findIndex(
-      (leader) => leader.name === person.name
-    );
-    const memberIndex = FIRE_PHOENIX_DATA.members.findIndex(
-      (member) => member.name === person.name
-    );
-    const detailHref =
-      leaderIndex >= 0
-        ? `chitiet.html?type=leader&id=${leaderIndex}`
-        : `chitiet.html?type=member&id=${memberIndex + 1}`;
-    const levelLabel = level === 0 ? "Tầng gốc" : `Tầng ${level}`;
-    return `
-      <div class="org-node ${children.length ? "has-children" : "org-leaf"}">
-        <a class="org-card" href="${detailHref}">
-          ${portraitMarkup(person, "org-avatar")}
-          <span class="org-level">${levelLabel}</span>
-          <h3>${person.name}</h3>
-          <p>${person.role}</p>
-          ${person.sponsor ? `<small>Bảo trợ: ${person.sponsor}</small>` : ""}
-          <span class="org-detail">Xem chi tiết →</span>
-        </a>
-        ${
-          children.length
-            ? `<button class="org-toggle" type="button" aria-expanded="true" aria-label="Thu gọn nhánh ${person.name}">−</button>`
-            : ""
-        }
-        ${
-          children.length
-            ? `<div class="org-children">${children
-                .map((child) => renderNode(child, level + 1, nextSeen))
-                .join("")}</div>`
-            : ""
-        }
-      </div>
-    `;
-  }
-
-  target.innerHTML = `
-    <div class="org-toolbar" aria-label="Điều khiển sơ đồ hệ thống">
-      <button type="button" data-org-action="zoom-out" aria-label="Thu nhỏ sơ đồ">−</button>
-      <span data-org-scale>100%</span>
-      <button type="button" data-org-action="zoom-in" aria-label="Phóng to sơ đồ">+</button>
-      <button type="button" data-org-action="expand">Mở tất cả</button>
-      <button type="button" data-org-action="collapse">Thu gọn tất cả</button>
-    </div>
-    <div class="org-viewport">
-      <div class="org-tree">
-        ${roots.map((root) => renderNode(root, 0, new Set())).join("")}
-      </div>
-    </div>
-  `;
-
-  const viewport = target.querySelector(".org-viewport");
-  const tree = target.querySelector(".org-tree");
-  const scaleLabel = target.querySelector("[data-org-scale]");
-  let scale = 1;
-
-  function setScale(nextScale) {
-    scale = Math.max(0.55, Math.min(1.35, nextScale));
-    tree.style.zoom = String(scale);
-    scaleLabel.textContent = `${Math.round(scale * 100)}%`;
-  }
-
-  target.addEventListener("click", (event) => {
-    const actionButton = event.target.closest("[data-org-action]");
-    if (actionButton) {
-      const action = actionButton.dataset.orgAction;
-      if (action === "zoom-in") setScale(scale + 0.1);
-      if (action === "zoom-out") setScale(scale - 0.1);
-      if (action === "expand" || action === "collapse") {
-        const expanded = action === "expand";
-        target.querySelectorAll(".org-toggle").forEach((toggle) => {
-          toggle.setAttribute("aria-expanded", String(expanded));
-          toggle.textContent = expanded ? "−" : "+";
-          toggle.closest(".org-node").querySelector(":scope > .org-children")
-            .classList.toggle("collapsed", !expanded);
-        });
-      }
-      return;
-    }
-
-    const toggle = event.target.closest(".org-toggle");
-    if (!toggle) return;
-    const expanded = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!expanded));
-    toggle.textContent = expanded ? "+" : "−";
-    toggle.closest(".org-node").querySelector(":scope > .org-children")
-      .classList.toggle("collapsed", expanded);
-  });
-
-  viewport.addEventListener("wheel", (event) => {
-    if (!event.ctrlKey) return;
-    event.preventDefault();
-    setScale(scale + (event.deltaY < 0 ? 0.1 : -0.1));
-  }, { passive: false });
+  if (!fields.length) return "";
+  return `<div class="member-meta">${fields
+    .map(([label, value]) => `<span><b>${label}</b>${value}</span>`)
+    .join("")}</div>`;
 }
 
 function renderHistoryGallery(targetId) {
