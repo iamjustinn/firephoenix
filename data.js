@@ -164,19 +164,19 @@ const FIRE_PHOENIX_DATA = {
     {
       title: "Highlight Giao Hữu Winwin x FP",
       description: "Video highlight giao hữu Winwin x Fire Phoenix.",
-      file: "https://media.githubusercontent.com/media/iamjustinn/firephoenix/master/picture/Highlight Giao hữu Winwin.mp4",
+      file: "https://media.githubusercontent.com/media/iamjustinn/firephoenix/aa3d95ffde3ae2c778313b4c27b375029d11d276/picture/Highlight Giao hữu Winwin.mp4",
       poster: "picture/logo doanh nghiep.jpg",
     },
     {
       title: "Tứ Hùng 4K",
       description: "Video Tứ Hùng 4K.",
-      file: "https://media.githubusercontent.com/media/iamjustinn/firephoenix/master/picture/tứ hùng 4k.mp4",
+      file: "https://media.githubusercontent.com/media/iamjustinn/firephoenix/aa3d95ffde3ae2c778313b4c27b375029d11d276/picture/tứ hùng 4k.mp4",
       poster: "picture/logo doanh nghiep.jpg",
     },
     {
       title: "Video Resort Final",
       description: "Video hoạt động tại khu nghỉ dưỡng.",
-      file: "https://media.githubusercontent.com/media/iamjustinn/firephoenix/master/picture/video resort final(1).mp4",
+      file: "https://media.githubusercontent.com/media/iamjustinn/firephoenix/aa3d95ffde3ae2c778313b4c27b375029d11d276/picture/video resort final(1).mp4",
       poster: "picture/logo doanh nghiep.jpg",
     },
   ],
