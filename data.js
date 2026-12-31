@@ -426,12 +426,58 @@ function initializeShell(activePage) {
     header.innerHTML = buildNav(activePage);
     const menuButton = header.querySelector(".menu-button");
     const navLinks = header.querySelector(".nav-links");
+    let pageNavigationStarted = false;
+
     menuButton.addEventListener("click", () => {
       const open = navLinks.classList.toggle("open");
       menuButton.setAttribute("aria-expanded", String(open));
     });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          link.target
+        ) {
+          return;
+        }
+
+        if (pageNavigationStarted) {
+          event.preventDefault();
+          return;
+        }
+
+        const destination = new URL(link.href, window.location.href);
+        if (destination.origin !== window.location.origin) return;
+
+        event.preventDefault();
+        pageNavigationStarted = true;
+        document.body.classList.remove("page-entering");
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          window.location.assign(destination.href);
+          return;
+        }
+
+        document.body.classList.add("page-leaving");
+        window.setTimeout(() => window.location.assign(destination.href), 280);
+      });
+    });
   }
   if (footer) footer.innerHTML = buildFooter();
+
+  window.addEventListener("pageshow", () => {
+    document.body.classList.remove("page-leaving");
+  });
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.body.classList.add("page-entering");
+    window.setTimeout(() => document.body.classList.remove("page-entering"), 500);
+  }
 
   document.querySelectorAll(".hero, .page-hero, .detail-hero").forEach((hero) => {
     if (hero.querySelector(".phoenix-watermark")) return;

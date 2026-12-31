@@ -194,8 +194,8 @@ img {
   opacity: 0.13;
 }
 
-.home-hero-content {
-  max-width: 760px;
+.home-page .home-hero-content {
+  max-width: 100%;
   padding-block: 156px 112px;
 }
 
@@ -205,21 +205,13 @@ img {
 }
 
 .home-page .hero h1 {
-  max-width: 760px;
-  font-size: clamp(3.35rem, 7.3vw, 6.3rem);
-  line-height: 1.03;
-  letter-spacing: -0.055em;
-  text-wrap: balance;
-}
-
-.home-page .hero h1 span {
-  display: inline-block;
-  margin-top: 8px;
-  color: #f0c36d;
-  font-size: 0.66em;
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.045em;
+  max-width: 100%;
+  color: #ffe2a1;
+  font-size: clamp(0.95rem, 5.25vw, 4.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
 }
 
 .home-page .hero-lead {
@@ -1427,6 +1419,31 @@ img {
   animation: reveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+body.page-entering {
+  animation: pageEnter 0.48s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+body.page-leaving {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+  pointer-events: none;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes reveal {
   from {
     opacity: 0;
@@ -1746,14 +1763,6 @@ img {
 
   .home-hero-content {
     padding-block: 136px 78px;
-  }
-
-  .home-page .hero h1 {
-    font-size: clamp(2.7rem, 11vw, 4.2rem);
-  }
-
-  .home-page .hero h1 span {
-    font-size: 0.68em;
   }
 
   .home-page .hero-actions {
